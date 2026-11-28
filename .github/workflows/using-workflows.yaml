@@ -11,4 +11,10 @@ jobs:
     needs: compile
     uses: ./.github/workflows/reusable-workflow.yaml
     with:
-      personal-name: "soy el nuevo valor de personal name"      
+      personal-name: "soy el nuevo valor de personal name"
+  debug:
+    needs: testsuite
+    runs-on: ubuntu-latest
+    steps:
+      - name: show testsuite output
+        run: echo ${{ needs.testsuite.outputs.outcome }}
