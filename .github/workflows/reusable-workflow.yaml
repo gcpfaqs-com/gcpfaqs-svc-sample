@@ -10,14 +10,22 @@ on:
     secrets:
       credit-number:
         required: false
+    outputs:
+      result:
+        description: Result Value
+        value: ${{ jobs.testsuite.outputs.outcome }}
       
 jobs:
   testsuite:
+    outputs:
+      outcome: ${{ steps.print-values.outputs.a-result }}
     runs-on: ubuntu-latest
     name: Run Testsuite
     steps:
       - run: echo "running testsuite...."
       - name: Print inputs and secret  
+        id: print-values
         run: |
           echo "personal name ${{ inputs.personal-name }}"
           echo "credit number ${{ secrets.credit-number }}"
+          echo "a-result='a value' >> $GITHUB_OUTPUTS"
