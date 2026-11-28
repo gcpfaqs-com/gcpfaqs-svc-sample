@@ -1,1 +1,13 @@
-
+name: Using Reusable Workflows
+on: workflow_dispatch
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    name: Compile Code
+    steps:
+      - run: echo "compiling code..."
+  testsuite:
+    uses: ./.github/workflows/reusable-workflow.yaml
+      
+    
+    
