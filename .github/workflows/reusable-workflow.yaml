@@ -4,9 +4,8 @@ on:
     inputs:
       personal-name:
         description: nombre personal
-        required: false
+        required: true
         type: string
-        default: markitos
     secrets:
       credit-card-number:
         required: false
