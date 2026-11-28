@@ -1,12 +1,1 @@
-name: Using workflows
-on: workflow_dispatch
-jobs:
-  primerjob:
-    runs-on: ubuntu-latest
-    name: Primer Job
-    steps:
-      - run: echo "primer job...."
-  testsuite:
-    uses: ./.github/workflows/reusable-workflow.yaml
-    with:
-       personal-name: "soy markitos"
+
