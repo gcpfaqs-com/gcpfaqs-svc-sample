@@ -10,6 +10,12 @@ jobs:
     uses: ./.github/workflows/reusable-workflow.yaml
     with:
       personal-name: soy markitos
+  debug:
+    needs: testsuite
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "${{ needs.testsuite.outputs.result }}"
+    
       
       
     
