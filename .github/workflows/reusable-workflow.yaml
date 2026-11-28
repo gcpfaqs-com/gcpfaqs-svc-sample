@@ -18,7 +18,7 @@ on:
 jobs:
   testsuite:
     outputs:
-      outcome: ${{ steps.print-values.outputs.a-result }}
+      outcome: ${{ steps.print-values.outputs.outcome }}
     runs-on: ubuntu-latest
     name: Run Testsuite
     steps:
@@ -28,4 +28,4 @@ jobs:
         run: |
           echo "personal name ${{ inputs.personal-name }}"
           echo "credit number ${{ secrets.credit-number }}"
-          echo "a-result='a value' >> $GITHUB_OUTPUTS"
+          echo "outcome='a value' >> $GITHUB_OUTPUTS"
