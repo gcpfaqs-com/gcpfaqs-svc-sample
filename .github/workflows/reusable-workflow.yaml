@@ -1,10 +1,12 @@
-name: Resusable Workflow
-on: 
+name: Reusable Workflow
+on:
   workflow_call: 
 jobs:
-  testsuite:
+  testing:
     runs-on: ubuntu-latest
     name: run testsuite
     steps:
-      - run: echo "running testsuite..."
-    
+      - name: lint code
+        run: echo "linting code...."
+      - name: run testsuite
+        run: echo "run testsuite..."
