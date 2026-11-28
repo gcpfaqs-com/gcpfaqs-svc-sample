@@ -29,4 +29,4 @@ jobs:
           echo "personal name ${{ inputs.personal-name }}"
           echo "credit number ${{ secrets.credit-number }}"
       - name: set output value
-        run: echo "outcome=result-value" >> "$GITHUB_OUTPUTS"
+        run: echo "outcome=result-value" >> $GITHUB_OUTPUT
