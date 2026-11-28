@@ -10,3 +10,5 @@ jobs:
   testsuite:
     needs: compile
     uses: ./.github/workflows/reusable-workflow.yaml
+    with:
+      personal-name: "soy el nuevo valor de personal name"      
