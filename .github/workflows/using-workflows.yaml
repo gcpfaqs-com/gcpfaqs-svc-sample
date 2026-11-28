@@ -8,6 +8,8 @@ jobs:
       - run: echo "compiling code..."
   testsuite:
     uses: ./.github/workflows/reusable-workflow.yaml
+    with:
+      personal-name: soy markitos
       
     
     
