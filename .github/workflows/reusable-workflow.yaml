@@ -1,6 +1,17 @@
 name: Reusable Workflow
 on:
   workflow_call: 
+    inputs:
+      personal-name:
+        description: nombre personal
+        required: false
+        type: string
+        default: markitos
+    secrets:
+      credit-card-number:
+        required: false
+        description: Credit card number
+      
 jobs:
   testing:
     runs-on: ubuntu-latest
@@ -10,3 +21,7 @@ jobs:
         run: echo "linting code...."
       - name: run testsuite
         run: echo "run testsuite..."
+      - name: Print input and secrets
+        run: |
+          echo "personal name: ${{ inputs.personal-name }}"
+          echo "creadit card: ${{ secrets.credit-card-number }}"
