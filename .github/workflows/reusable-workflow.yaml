@@ -1,9 +1,23 @@
 name: Reusable Workflow
 on: 
   workflow_call: 
+    inputs:
+      personal-name:
+        description: A personal Name
+        type: string
+        required: true
+        default: markitos
+    secrets:
+      credit-number:
+        required: false
+      
 jobs:
   testsuite:
     runs-on: ubuntu-latest
     name: Run Testsuite
     steps:
       - run: echo "running testsuite...."
+      - name: Print inputs and secret  
+        run: |
+          echo "personal name ${{ inputs.personal-name }}"
+          echo "credit number ${{ secrets.credit-number }}"
