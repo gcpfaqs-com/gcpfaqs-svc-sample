@@ -71,8 +71,7 @@ jobs:
           --health-cmd "pg_isready -U admin -d testdatabase"
           --health-interval 5s
           --health-timeout 3s
-          --health-retries 10    env:
-          POSTGRES_TEST_DSN: "host=127.0.0.1 port=5432 user=admin password=admin dbname=testdatabase sslmode=disable"
+          --health-retries 10
 
     steps:
       - name: Checkout
