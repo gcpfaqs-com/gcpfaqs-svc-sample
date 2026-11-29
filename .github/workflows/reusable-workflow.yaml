@@ -1,0 +1,32 @@
+name: Reusable Workflow
+on:
+  workflow_call: 
+    inputs:
+      personal-name:
+        description: Personal Name
+        type: string
+        required: true
+    secrets:
+      credit-card:
+        required: false
+    outputs:
+      outcome:
+        description: Result value
+        value: ${{ jobs.testsuite.outputs.result }}
+      
+jobs:
+  testsuite:
+    outputs:
+      result: ${{ steps.set-output.outputs.akey }}
+    runs-on: ubuntu-latest
+    name: Run Testsuite
+    steps:
+      - name: Run testsuite
+        run: echo "running testsuite..."
+      - name: Print input
+        run: |
+          echo "${{ inputs.personal-name }}"
+          echo "${{ secrets.credit-card }}"
+      - name: set output
+        id: set-output
+        run: echo "akey=avalue" >> $GITHUB_OUTPUT
