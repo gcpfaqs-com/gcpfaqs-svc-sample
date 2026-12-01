@@ -1,19 +1,25 @@
-name: Demo Script Injection Vulnerable
+name: Demo Script Injection con Issue Title
 
-on: workflow_dispatch
+on:
+  issues:
+    types: [opened]
 
 permissions:
   contents: read
 
 jobs:
-  vulnerable-demo:
+  demo-issue-injection:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout code
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-
-      - name: Print commit message (vulnerable)
+      - name: Paso vulnerable (interpolacion directa)
         env:
-          TOKEN_VAL: ${{ secrets.GITHUB_TOKEN }}
+          MI_VARIABLE_SENSIBLE: "secreto_de_prueba_123"
         run: |
-          echo "Commit: ${{ github.event.head_commit.message }}"
+          echo "Titulo de la issue: ${{ github.event.issue.title }}"
+
+      - name: Paso seguro (variable de entorno)
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          MI_VARIABLE_SENSIBLE: "secreto_de_prueba_123"
+        run: |
+          echo "Titulo de la issue: $ISSUE_TITLE"
