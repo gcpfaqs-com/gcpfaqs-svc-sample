@@ -19,4 +19,4 @@ echo "# ============================================="
 echo 
 cd "$(dirname "$0")/../.." || exit 1
 
-docker compose -f docker-compose.dev.yaml down 
+docker compose -f etc/docker-compose.dev.yaml down 
