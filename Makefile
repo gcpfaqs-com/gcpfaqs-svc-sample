@@ -4,8 +4,14 @@ start-db:
 stop-db:
 	bash bin/database/stop.sh
 
-start:
-	bash bin/app/start.sh
+start-rest:
+	bash bin/app/start-rest.sh
+
+start-grpc:
+	bash bin/app/start-grpc.sh
 
 tests:
 	bash bin/app/tests.sh
+
+proto:
+	bash bin/app/proto.sh	

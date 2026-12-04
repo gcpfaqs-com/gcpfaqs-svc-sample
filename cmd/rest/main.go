@@ -9,8 +9,8 @@ import (
 	"os"
 	"strings"
 
-	"gcpreplacemes-svc-replacemes/internal/infraestructure/persistence/postgres"
-	"gcpreplacemes-svc-replacemes/internal/infraestructure/rest"
+	"gcpreplacemes-svc-replacemes/internal/infrastructure/persistence/postgres"
+	"gcpreplacemes-svc-replacemes/internal/infrastructure/rest"
 
 	secretmanager "cloud.google.com/go/secretmanager/apiv1"
 	secretmanagerpb "cloud.google.com/go/secretmanager/apiv1/secretmanagerpb"
